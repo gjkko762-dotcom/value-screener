@@ -1,0 +1,34 @@
+name: Run Value Screener
+
+on:
+  schedule:
+    - cron: '0 20 * * 0' # Ogni domenica alle 20:00 UTC
+  workflow_dispatch:     # Permette l'avvio manuale
+
+permissions:
+  contents: write
+
+jobs:
+  screen:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Screener
+        run: python screener.py
+
+      - name: Commit and Push results
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add data/screening.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Aggiornamento dati screening" && git push)
