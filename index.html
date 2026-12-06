@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0d1117">
+  <title>Value Screener</title>
+  <style>
+    :root {
+      --bg: #0d1117; --card: #161b22; --border: #30363d;
+      --text: #e6edf3; --muted: #8b949e; --green: #2ea043; --accent: #58a6ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 16px; max-width: 680px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+    h1 { font-size: 1.25rem; font-weight: 600; }
+    .meta { font-size: 0.75rem; color: var(--muted); }
+    .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: var(--card); padding: 12px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 16px; }
+    .control-group label { display: block; font-size: 0.72rem; color: var(--muted); margin-bottom: 4px; }
+    .control-group input { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 8px; border-radius: 6px; font-size: 0.9rem; }
+    .search { width: 100%; background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 10px 12px; border-radius: 8px; margin-bottom: 14px; font-size: 0.95rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 12px; cursor: pointer; transition: border-color 0.2s; }
+    .card:hover { border-color: var(--accent); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .ticker { font-size: 1.1rem; font-weight: 700; color: var(--accent); }
+    .name { font-size: 0.8rem; color: var(--muted); margin-left: 6px; }
+    .badge { background: rgba(46, 160, 67, 0.2); color: #3fb950; padding: 4px 8px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; font-size: 0.82rem; }
+    .kpi span { display: block; color: var(--muted); font-size: 0.7rem; }
+    .details { display: none; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .card.open .details { display: block; }
+    .sizing-box { background: var(--bg); padding: 10px; border-radius: 8px; margin-bottom: 12px; display: flex; justify-content: space-between; font-size: 0.85rem; }
+    .chart-title { font-size: 0.75rem; color: var(--muted); margin-bottom: 8px; }
+    .chart { display: flex; align-items: flex-end; gap: 6px; height: 90px; padding-top: 10px; }
+    .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
+    .bar { width: 100%; background: var(--green); border-radius: 4px 4px 0 0; min-height: 4px; }
+    .bar-val { font-size: 0.65rem; color: var(--muted); margin-bottom: 2px; }
+    .bar-yr { font-size: 0.65rem; color: var(--muted); margin-top: 4px; }
+    .empty { text-align: center; color: var(--muted); padding: 30px 0; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Value Screener</h1>
+      <div class="meta" id="meta-info">Caricamento...</div>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="control-group">
+      <label for="capital">Capitale Portafoglio ($)</label>
+      <input type="number" id="capital" value="10000" step="500">
+    </div>
+    <div class="control-group">
+      <label for="maxExp">Max Esposizione (%)</label>
+      <input type="number" id="maxExp" value="5" step="0.5" max="100">
+    </div>
+  </div>
+
+  <input type="text" id="search" class="search" placeholder="Cerca ticker o azienda...">
+  <div id="list"></div>
+
+  <script>
+    let allStocks = [];
+
+    async function loadData() {
+      try {
+        const res = await fetch('./data/screening.json?t=' + Date.now());
+        if (!res.ok) throw new Error('File non trovato');
+        const data = await res.json();
+        localStorage.setItem('vs_cache', JSON.stringify(data));
+        renderApp(data);
+      } catch (e) {
+        const cached = localStorage.getItem('vs_cache');
+        if (cached) {
+          renderApp(JSON.parse(cached), true);
+        } else {
+          document.getElementById('list').innerHTML = '<div class="empty">Nessun dato disponibile. Verifica data/screening.json.</div>';
+        }
+      }
+    }
+
+    function renderApp(data, isOffline = false) {
+      allStocks = data.stocks || [];
+      document.getElementById('meta-info').textContent = 
+        `${data.undervalued_count}/${data.total_analyzed} promosse • ${data.last_updated}${isOffline ? ' (Offline)' : ''}`;
+      renderList();
+    }
+
+    function renderList() {
+      const query = document.getElementById('search').value.toLowerCase();
+      const capital = parseFloat(document.getElementById('capital').value) || 0;
+      const maxExp = (parseFloat(document.getElementById('maxExp').value) || 5) / 100;
+
+      const filtered = allStocks.filter(s => 
+        s.ticker.toLowerCase().includes(query) || s.name.toLowerCase().includes(query)
+      );
+
+      const listEl = document.getElementById('list');
+      if (!filtered.length) {
+        listEl.innerHTML = '<div class="empty">Nessuna azienda trovata.</div>';
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(s => {
+        const allocPct = Math.min((s.margin_of_safety / 100) * maxExp, maxExp);
+        const allocUsd = (allocPct * capital).toFixed(0);
+        const shares = s.price > 0 ? Math.floor(allocUsd / s.price) : 0;
+
+        let chartHtml = '<div class="meta">Storico FCF non disponibile</div>';
+        if (s.fcf_history && s.fcf_history.length > 0) {
+          const maxFcf = Math.max(...s.fcf_history.map(h => Math.abs(h.fcf_m)), 1);
+          chartHtml = `<div class="chart">` + s.fcf_history.map(h => {
+            const pct = Math.max((Math.abs(h.fcf_m) / maxFcf) * 100, 5);
+            const color = h.fcf_m >= 0 ? '#2ea043' : '#f85149';
+            return `<div class="bar-col">
+              <div class="bar-val">${h.fcf_m}M</div>
+              <div class="bar" style="height:${pct}%; background:${color}"></div>
+              <div class="bar-yr">${h.year}</div>
+            </div>`;
+          }).join('') + `</div>`;
+        }
+
+        return `
+          <div class="card" onclick="this.classList.toggle('open')">
+            <div class="card-top">
+              <div><span class="ticker">${s.ticker}</span><span class="name">${s.name}</span></div>
+              <div class="badge">+${s.margin_of_safety}% MoS</div>
+            </div>
+            <div class="grid">
+              <div class="kpi"><span>Prezzo</span>$${s.price}</div>
+              <div class="kpi"><span>Val. Intrinseco</span>$${s.intrinsic_value}</div>
+              <div class="kpi"><span>ROIC / Debito</span>${s.roic}% / ${s.net_debt_fcf}x</div>
+            </div>
+            <div class="details">
+              <div class="sizing-box">
+                <div>Allocazione: <strong>${(allocPct * 100).toFixed(2)}%</strong></div>
+                <div>Importo: <strong>$${allocUsd}</strong></div>
+                <div>Azioni: <strong>${shares}</strong></div>
+              </div>
+              <div class="chart-title">Free Cash Flow Storico (Milioni USD)</div>
+              ${chartHtml}
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    document.getElementById('search').addEventListener('input', renderList);
+    document.getElementById('capital').addEventListener('input', renderList);
+    document.getElementById('maxExp').addEventListener('input', renderList);
+    loadData();
+  </script>
+</body>
+</html>
