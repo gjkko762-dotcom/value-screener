@@ -1,0 +1,162 @@
+{
+  "last_updated": "2026-12-06 13:05 UTC",
+  "total_analyzed": 50,
+  "undervalued_count": 5,
+  "stocks": [
+    {
+      "ticker": "ADBE",
+      "name": "Adobe Inc.",
+      "sector": "Technology",
+      "price": 218.6,
+      "intrinsic_value": 404.11,
+      "margin_of_safety": 45.91,
+      "roic": 55.66,
+      "net_debt_fcf": 0.14,
+      "fcf_history": [
+        {
+          "year": "2020",
+          "fcf_m": 5308.0
+        },
+        {
+          "year": "2021",
+          "fcf_m": 6882.0
+        },
+        {
+          "year": "2022",
+          "fcf_m": 7396.0
+        },
+        {
+          "year": "2023",
+          "fcf_m": 6942.0
+        },
+        {
+          "year": "2024",
+          "fcf_m": 7873.0
+        },
+        {
+          "year": "2025",
+          "fcf_m": 9852.0
+        }
+      ]
+    },
+    {
+      "ticker": "APA",
+      "name": "APA Corporation",
+      "sector": "Energy",
+      "price": 45.36,
+      "intrinsic_value": 81.17,
+      "margin_of_safety": 44.12,
+      "roic": 18.93,
+      "net_debt_fcf": 1.88,
+      "fcf_history": []
+    },
+    {
+      "ticker": "AOS",
+      "name": "A.O. Smith Corporation",
+      "sector": "Industrials",
+      "price": 66.97,
+      "intrinsic_value": 99.57,
+      "margin_of_safety": 32.74,
+      "roic": 23.78,
+      "net_debt_fcf": 0.89,
+      "fcf_history": [
+        {
+          "year": "2020",
+          "fcf_m": 505.3
+        },
+        {
+          "year": "2021",
+          "fcf_m": 566.0
+        },
+        {
+          "year": "2022",
+          "fcf_m": 321.1
+        },
+        {
+          "year": "2023",
+          "fcf_m": 597.7
+        },
+        {
+          "year": "2024",
+          "fcf_m": 473.8
+        },
+        {
+          "year": "2025",
+          "fcf_m": 546.0
+        }
+      ]
+    },
+    {
+      "ticker": "ACN",
+      "name": "Accenture plc",
+      "sector": "Technology",
+      "price": 256.63,
+      "intrinsic_value": 319.81,
+      "margin_of_safety": 19.76,
+      "roic": 26.61,
+      "net_debt_fcf": 0.05,
+      "fcf_history": [
+        {
+          "year": "2021",
+          "fcf_m": 8395.0
+        },
+        {
+          "year": "2022",
+          "fcf_m": 8823.1
+        },
+        {
+          "year": "2023",
+          "fcf_m": 8996.1
+        },
+        {
+          "year": "2024",
+          "fcf_m": 8614.5
+        },
+        {
+          "year": "2025",
+          "fcf_m": 10874.4
+        },
+        {
+          "year": "2026",
+          "fcf_m": 11620.6
+        }
+      ]
+    },
+    {
+      "ticker": "ALGN",
+      "name": "Align Technology, Inc.",
+      "sector": "Healthcare",
+      "price": 154.88,
+      "intrinsic_value": 163.07,
+      "margin_of_safety": 5.02,
+      "roic": 13.45,
+      "net_debt_fcf": -1.74,
+      "fcf_history": [
+        {
+          "year": "2020",
+          "fcf_m": 507.3
+        },
+        {
+          "year": "2021",
+          "fcf_m": 771.4
+        },
+        {
+          "year": "2022",
+          "fcf_m": 276.8
+        },
+        {
+          "year": "2023",
+          "fcf_m": 608.1
+        },
+        {
+          "year": "2024",
+          "fcf_m": 622.7
+        },
+        {
+          "year": "2025",
+          "fcf_m": 490.8
+        }
+      ]
+    }
+  ]
+}
