@@ -1,17 +1,28 @@
 {
-  "last_updated": "2026-12-06 20:48 UTC",
+  "last_updated": "2026-12-13 20:54 UTC",
   "total_analyzed": 50,
-  "undervalued_count": 5,
+  "undervalued_count": 6,
   "stocks": [
+    {
+      "ticker": "APA",
+      "name": "APA Corporation",
+      "sector": "Energy",
+      "price": 39.98,
+      "intrinsic_value": 81.17,
+      "margin_of_safety": 50.74,
+      "roic": 18.93,
+      "net_debt_fcf": 1.88,
+      "fcf_history": []
+    },
     {
       "ticker": "ADBE",
       "name": "Adobe Inc.",
       "sector": "Technology",
-      "price": 218.6,
+      "price": 207.89,
       "intrinsic_value": 404.11,
-      "margin_of_safety": 45.91,
-      "roic": 55.66,
-      "net_debt_fcf": 0.14,
+      "margin_of_safety": 48.56,
+      "roic": 58.16,
+      "net_debt_fcf": 0.07,
       "fcf_history": [
         {
           "year": "2020",
@@ -40,23 +51,12 @@
       ]
     },
     {
-      "ticker": "APA",
-      "name": "APA Corporation",
-      "sector": "Energy",
-      "price": 45.36,
-      "intrinsic_value": 81.17,
-      "margin_of_safety": 44.12,
-      "roic": 18.93,
-      "net_debt_fcf": 1.88,
-      "fcf_history": []
-    },
-    {
       "ticker": "AOS",
       "name": "A.O. Smith Corporation",
       "sector": "Industrials",
-      "price": 66.97,
+      "price": 64.28,
       "intrinsic_value": 99.57,
-      "margin_of_safety": 32.74,
+      "margin_of_safety": 35.44,
       "roic": 23.78,
       "net_debt_fcf": 0.89,
       "fcf_history": [
@@ -90,9 +90,9 @@
       "ticker": "ACN",
       "name": "Accenture plc",
       "sector": "Technology",
-      "price": 256.63,
+      "price": 238.93,
       "intrinsic_value": 319.81,
-      "margin_of_safety": 19.76,
+      "margin_of_safety": 25.29,
       "roic": 26.61,
       "net_debt_fcf": 0.05,
       "fcf_history": [
@@ -126,9 +126,9 @@
       "ticker": "ALGN",
       "name": "Align Technology, Inc.",
       "sector": "Healthcare",
-      "price": 154.88,
+      "price": 147.63,
       "intrinsic_value": 163.07,
-      "margin_of_safety": 5.02,
+      "margin_of_safety": 9.47,
       "roic": 13.45,
       "net_debt_fcf": -1.74,
       "fcf_history": [
@@ -155,6 +155,42 @@
         {
           "year": "2025",
           "fcf_m": 490.8
+        }
+      ]
+    },
+    {
+      "ticker": "MO",
+      "name": "Altria Group, Inc.",
+      "sector": "Consumer Defensive",
+      "price": 75.41,
+      "intrinsic_value": 78.84,
+      "margin_of_safety": 4.35,
+      "roic": 49.85,
+      "net_debt_fcf": 2.39,
+      "fcf_history": [
+        {
+          "year": "2020",
+          "fcf_m": 8154.0
+        },
+        {
+          "year": "2021",
+          "fcf_m": 8236.0
+        },
+        {
+          "year": "2022",
+          "fcf_m": 8051.0
+        },
+        {
+          "year": "2023",
+          "fcf_m": 9091.0
+        },
+        {
+          "year": "2024",
+          "fcf_m": 8611.0
+        },
+        {
+          "year": "2025",
+          "fcf_m": 9074.0
         }
       ]
     }
