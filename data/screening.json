@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-13 20:54 UTC",
+  "last_updated": "2026-12-20 20:49 UTC",
   "total_analyzed": 50,
   "undervalued_count": 6,
   "stocks": [
@@ -7,9 +7,9 @@
       "ticker": "APA",
       "name": "APA Corporation",
       "sector": "Energy",
-      "price": 39.98,
+      "price": 40.28,
       "intrinsic_value": 81.17,
-      "margin_of_safety": 50.74,
+      "margin_of_safety": 50.38,
       "roic": 18.93,
       "net_debt_fcf": 1.88,
       "fcf_history": []
@@ -18,9 +18,9 @@
       "ticker": "ADBE",
       "name": "Adobe Inc.",
       "sector": "Technology",
-      "price": 207.89,
+      "price": 205.09,
       "intrinsic_value": 404.11,
-      "margin_of_safety": 48.56,
+      "margin_of_safety": 49.25,
       "roic": 58.16,
       "net_debt_fcf": 0.07,
       "fcf_history": [
@@ -54,9 +54,9 @@
       "ticker": "AOS",
       "name": "A.O. Smith Corporation",
       "sector": "Industrials",
-      "price": 64.28,
+      "price": 60.86,
       "intrinsic_value": 99.57,
-      "margin_of_safety": 35.44,
+      "margin_of_safety": 38.88,
       "roic": 23.78,
       "net_debt_fcf": 0.89,
       "fcf_history": [
@@ -90,11 +90,11 @@
       "ticker": "ACN",
       "name": "Accenture plc",
       "sector": "Technology",
-      "price": 238.93,
-      "intrinsic_value": 319.81,
-      "margin_of_safety": 25.29,
-      "roic": 26.61,
-      "net_debt_fcf": 0.05,
+      "price": 222.15,
+      "intrinsic_value": 320.32,
+      "margin_of_safety": 30.65,
+      "roic": 22.1,
+      "net_debt_fcf": 0.69,
       "fcf_history": [
         {
           "year": "2021",
@@ -126,9 +126,9 @@
       "ticker": "ALGN",
       "name": "Align Technology, Inc.",
       "sector": "Healthcare",
-      "price": 147.63,
+      "price": 144.48,
       "intrinsic_value": 163.07,
-      "margin_of_safety": 9.47,
+      "margin_of_safety": 11.4,
       "roic": 13.45,
       "net_debt_fcf": -1.74,
       "fcf_history": [
@@ -162,9 +162,9 @@
       "ticker": "MO",
       "name": "Altria Group, Inc.",
       "sector": "Consumer Defensive",
-      "price": 75.41,
+      "price": 76.39,
       "intrinsic_value": 78.84,
-      "margin_of_safety": 4.35,
+      "margin_of_safety": 3.11,
       "roic": 49.85,
       "net_debt_fcf": 2.39,
       "fcf_history": [
